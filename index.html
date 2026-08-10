@@ -40,11 +40,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,6,8,0.85);
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;}
 .brand{display:flex;align-items:center;gap:12px;font-family:'Orbitron',sans-serif;font-weight:800;font-size:18px;letter-spacing:3px;}
 .brand img{height:34px;width:auto;filter:drop-shadow(0 0 10px rgba(60,224,255,0.5));}
-.navlinks{display:flex;gap:34px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
-.navlinks a{color:var(--muted);transition:color .2s;position:relative;}
-.navlinks a:hover{color:var(--cyan);}
+.navlinks{display:flex;gap:12px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+.navlinks a{color:var(--paper);transition:all .2s;position:relative;padding:9px 16px;border:1px solid var(--line);background:var(--panel);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);}
+.navlinks a:hover{color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px rgba(60,224,255,0.3);}
 .nav-cta{background:transparent;border:1px solid var(--cyan);color:var(--cyan);padding:10px 22px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:all .2s;}
 .nav-cta:hover{background:var(--cyan);color:var(--ink);box-shadow:0 0 24px rgba(60,224,255,0.5);}
+.hamburger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:32px;height:32px;background:transparent;border:none;cursor:pointer;padding:0;z-index:101;}
+.hamburger span{display:block;width:100%;height:2px;background:var(--paper);transition:all .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:78px;left:0;right:0;background:var(--ink);border-bottom:1px solid var(--line);flex-direction:column;padding:12px 32px 24px;z-index:99;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--paper);font-size:15px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:14px 0;border-bottom:1px solid var(--line);}
+.mobile-menu a:last-of-type{border-bottom:none;}
+.mobile-menu .nav-cta{margin-top:16px;text-align:center;}
+@media(max-width:760px){
+  .navlinks, nav .nav-cta{display:none;}
+}
 
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:78px;position:relative;}
 .hero-bg-mark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:820px;opacity:0.04;pointer-events:none;filter:blur(1px);}
@@ -160,7 +173,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
   .membership-grid{grid-template-columns:1fr;}
 }
 @media(max-width:860px){
-  .customizer,.early-grid,.footer-grid{grid-template-columns:1fr;}
+  .customizer,.early-grid,.footer-grid,.eu-na-grid{grid-template-columns:1fr;}
   .early-grid{padding:40px 28px;}
   .jersey-preview{position:static;}
 }
@@ -182,7 +195,19 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
       <a href="#merch">Merch</a>
       <a href="#membership">Membership</a>
     </div>
-    <a href="#merch" class="nav-cta">Shop jerseys</a>
+    <a href="#merch" class="nav-cta">See the kit</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobileMenu()">About</a>
+    <a href="#news" onclick="closeMobileMenu()">News</a>
+    <a href="#divisions" onclick="closeMobileMenu()">Divisions</a>
+    <a href="#roster" onclick="closeMobileMenu()">Roster</a>
+    <a href="#merch" onclick="closeMobileMenu()">Merch</a>
+    <a href="#membership" onclick="closeMobileMenu()">Membership</a>
+    <a href="#merch" class="nav-cta" onclick="closeMobileMenu()">See the kit</a>
   </div>
 </nav>
 
@@ -291,7 +316,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
       <p>The players competing under the Vantage banner, EU and NA, tier by tier.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+    <div class="eu-na-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
       <div>
         <h3 style="font-family:'Rajdhani',sans-serif;font-size:18px;color:var(--cyan);margin-bottom:18px;letter-spacing:1px;">EU ROSTER</h3>
         <div class="roster-grid" style="grid-template-columns:1fr;gap:10px;">
@@ -358,7 +383,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
 <section id="merch">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">OFFICIAL KIT</div>
+      <div class="eyebrow">OFFICIAL KIT — COMING SOON</div>
       <h2>Build your jersey.</h2>
       <p>Full sublimation, same cut the roster competes in. Add your name and number, pick a size, and we'll get it into production.</p>
     </div>
@@ -372,7 +397,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
           <text id="previewName" x="200" y="330" text-anchor="middle" font-family="Rajdhani, sans-serif" font-weight="700" font-size="26" fill="#eaf2f7" letter-spacing="2">YOUR NAME</text>
           <text id="previewNumber" x="200" y="400" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="700" font-size="58" fill="#eaf2f7">00</text>
         </svg>
-        <div class="jersey-price">€34.99 <span class="old">€44.99</span></div>
+        <div class="jersey-price" style="font-size:18px;letter-spacing:2px;">COMING SOON</div>
       </div>
       <div class="customizer-form">
         <label for="playerName">Name on back</label>
@@ -400,7 +425,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
           <span class="qty-val" id="qtyVal">1</span>
           <button class="qty-btn" onclick="changeQty(1)">+</button>
         </div>
-        <button class="add-to-bag" onclick="addToBag()">Add to bag</button>
+        <button class="add-to-bag" onclick="document.getElementById('early-access').scrollIntoView({behavior:'smooth'})">Notify me at launch</button>
       </div>
     </div>
   </div>
@@ -506,6 +531,15 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
 
 <script>
 let currentQty = 1;
+
+function toggleMobileMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburgerBtn').classList.toggle('open');
+}
+function closeMobileMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+}
 
 function updatePreview(){
   const name = document.getElementById('playerName').value.trim().toUpperCase() || 'YOUR NAME';
