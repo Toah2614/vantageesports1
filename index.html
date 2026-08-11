@@ -155,7 +155,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 
 .sponsor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
 .sponsor-slot{height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:8px;}
-.sponsor-slot img{max-height:40px;max-width:70%;filter:brightness(0) invert(1) drop-shadow(0 0 10px rgba(60,224,255,0.4));}
+.sponsor-slot img{max-height:44px;max-width:75%;filter:drop-shadow(0 0 10px rgba(60,224,255,0.35));background:var(--paper);padding:6px 10px;border-radius:3px;}
 .sponsor-slot .sponsor-label{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:600;}
 .sponsor-slot.empty{color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:600;}
 
@@ -396,7 +396,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
         <label style="margin-top:28px;">How it works</label>
         <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-top:-4px;">Our supplier's minimum run is <strong style="color:var(--paper);">25 units</strong> at <strong style="color:var(--paper);">€13.15 + IVA per unit</strong>. We only place the order once <strong style="color:var(--paper);">25 people have paid</strong> — this link automatically closes the moment the 25th order comes in. If we don't hit 25 by the cutoff, everyone is refunded in full.</p>
 
-        <a class="add-to-bag" style="display:block;text-align:center;text-decoration:none;" href="STRIPE_PAYMENT_LINK_HERE" target="_blank" rel="noopener">Buy now — €24.99</a>
+        <a class="add-to-bag" style="display:block;text-align:center;text-decoration:none;" href="https://buy.stripe.com/7sYeVc50Dd63eAxe1Ycs803" target="_blank" rel="noopener">Buy now — €24.99</a>
       </div>
     </div>
   </div>
@@ -443,10 +443,14 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
         </ul>
       </div>
       <div>
-        <form class="signup-form" onsubmit="return joinEarlyAccess(event)">
+        <form class="signup-form" onsubmit="return joinEarlyAccess(event)" style="flex-wrap:wrap;">
           <input type="email" id="earlyEmail" placeholder="you@email.com" required>
           <button type="submit">Join</button>
         </form>
+        <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12px;color:var(--muted);line-height:1.5;cursor:pointer;">
+          <input type="checkbox" id="gdprConsent" required style="margin-top:3px;">
+          <span>I agree to receive emails from Vantage Esports and accept the <a href="#privacy-policy" style="color:var(--cyan);text-decoration:underline;">Privacy Policy</a>. You can unsubscribe at any time.</span>
+        </label>
         <div class="fine-print" id="earlyStatus">No spam. Unsubscribe anytime.</div>
       </div>
     </div>
@@ -486,9 +490,13 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
       </div>
       <div>
         <h4>Contact</h4>
-        <a href="mailto:contact@vantageesports.gg">contact@vantageesports.gg</a>
-        <a href="#">Discord</a>
-        <a href="#">X / Twitter</a>
+        <a href="https://discord.gg/vantageesports">Discord</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#cookie-policy">Cookie Policy</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -498,10 +506,58 @@ footer{border-top:1px solid var(--line);padding:60px 0 36px;position:relative;z-
   </div>
 </footer>
 
+<section id="privacy-policy" style="padding:60px 0;background:var(--panel);border-top:1px solid var(--line);">
+  <div class="wrap" style="max-width:720px;">
+    <h3 style="font-family:'Rajdhani',sans-serif;font-size:22px;margin-bottom:16px;">Privacy Policy</h3>
+    <div style="color:var(--muted);font-size:14px;line-height:1.8;">
+      <p style="margin-bottom:14px;"><strong style="color:var(--paper);">What we collect:</strong> your email address when you join early access, and payment details when you buy a jersey (processed directly by Stripe — we never see or store your card number).</p>
+      <p style="margin-bottom:14px;"><strong style="color:var(--paper);">Why we collect it:</strong> to send you launch updates, order confirmations, and roster news you've opted into. We don't sell or share your data with third parties for marketing.</p>
+      <p style="margin-bottom:14px;"><strong style="color:var(--paper);">Your rights:</strong> you can ask us to access, correct, or delete your data at any time by reaching out on <a href="https://discord.gg/vantageesports" style="color:var(--cyan);">Discord</a>. You can unsubscribe from emails using the link in any message we send.</p>
+      <p style="margin-bottom:14px;"><strong style="color:var(--paper);">How long we keep it:</strong> email addresses are kept until you unsubscribe or request deletion. Payment and order records are kept as long as required for accounting and tax purposes.</p>
+      <p><strong style="color:var(--paper);">Contact:</strong> for any privacy question, reach us on <a href="https://discord.gg/vantageesports" style="color:var(--cyan);">Discord</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="terms" style="padding:60px 0;border-top:1px solid var(--line);">
+  <div class="wrap" style="max-width:720px;">
+    <h3 style="font-family:'Rajdhani',sans-serif;font-size:22px;margin-bottom:16px;">Terms of Service</h3>
+    <div style="color:var(--muted);font-size:14px;line-height:1.8;">
+      <p style="margin-bottom:14px;">By purchasing a jersey, you agree that the order is part of a batch run: production only begins once 25 units have been paid for. If the batch doesn't fill by the announced cutoff, you'll receive a full refund.</p>
+      <p style="margin-bottom:14px;">Sizing, colors, and delivery timelines are estimates based on our supplier and may shift. We'll keep you updated by email if anything changes materially.</p>
+      <p>All roster names, logos, and designs on this site belong to Vantage Esports and may not be reused without permission.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cookie-policy" style="padding:60px 0;background:var(--panel);border-top:1px solid var(--line);">
+  <div class="wrap" style="max-width:720px;">
+    <h3 style="font-family:'Rajdhani',sans-serif;font-size:22px;margin-bottom:16px;">Cookie Policy</h3>
+    <div style="color:var(--muted);font-size:14px;line-height:1.8;">
+      <p>This site uses only essential local storage to remember that you've dismissed the cookie notice — no tracking or advertising cookies are set. If we add analytics later, this policy will be updated first.</p>
+    </div>
+  </div>
+</section>
+
+<div id="cookieBanner" style="position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--cyan);padding:16px 24px;display:none;align-items:center;justify-content:space-between;gap:20px;z-index:300;flex-wrap:wrap;box-shadow:0 -4px 20px rgba(0,0,0,0.4);">
+  <span style="color:var(--muted);font-size:13px;">We use only essential cookies to run this site. See our <a href="#cookie-policy" style="color:var(--cyan);">Cookie Policy</a>.</span>
+  <button onclick="acceptCookies()" style="background:var(--cyan);color:var(--ink);border:none;padding:10px 20px;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">Got it</button>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 let currentQty = 1;
+
+function acceptCookies(){
+  localStorage.setItem('vantageCookieConsent', 'yes');
+  document.getElementById('cookieBanner').style.display = 'none';
+}
+window.addEventListener('DOMContentLoaded', function(){
+  if(!localStorage.getItem('vantageCookieConsent')){
+    document.getElementById('cookieBanner').style.display = 'flex';
+  }
+});
 
 function toggleMobileMenu(){
   document.getElementById('mobileMenu').classList.toggle('open');
